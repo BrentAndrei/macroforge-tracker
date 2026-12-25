@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "polynomial-grove-wsmzh",
+    "production": "polynomial-grove-wsmzh"
+  }
+}

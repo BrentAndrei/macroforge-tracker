@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User TDEE Profile",
+      "description": "User body stats, TDEE calculation inputs, goal preference, and daily macro targets.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "description": "Firebase Auth UID of the profile owner" },
+        "gender": { "type": "string", "enum": ["male", "female"], "description": "Biological sex for BMR calculation" },
+        "age": { "type": "number", "minimum": 13, "maximum": 120 },
+        "heightCm": { "type": "number", "minimum": 100, "maximum": 250 },
+        "weightKg": { "type": "number", "minimum": 25, "maximum": 300 },
+        "activityLevel": { "type": "string", "enum": ["sedentary", "light", "moderate", "active", "athlete"] },
+        "bodyFatPct": { "type": "number", "minimum": 3, "maximum": 65 },
+        "goal": { "type": "string", "enum": ["cut_aggressive", "cut", "maintain", "bulk", "bulk_classic"] },
+        "bmr": { "type": "number", "minimum": 500, "maximum": 6000 },
+        "tdee": { "type": "number", "minimum": 700, "maximum": 10000 },
+        "targetCalories": { "type": "number", "minimum": 800, "maximum": 10000 },
+        "targetProtein": { "type": "number", "minimum": 20, "maximum": 600 },
+        "targetCarbs": { "type": "number", "minimum": 0, "maximum": 1500 },
+        "targetFat": { "type": "number", "minimum": 10, "maximum": 400 },
+        "targetFiber": { "type": "number", "minimum": 5, "maximum": 150 },
+        "targetWaterMl": { "type": "number", "minimum": 500, "maximum": 10000 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "ownerId", "gender", "age", "heightCm", "weightKg", "activityLevel",
+        "goal", "bmr", "tdee", "targetCalories", "targetProtein",
+        "targetCarbs", "targetFat", "targetFiber", "targetWaterMl", "updatedAt"
+      ]
+    },
+    "FoodLog": {
+      "title": "Daily Food Log Entry",
+      "description": "Individual logged food or recipe portion with calculated calories and macros.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "grams": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "quantityLabel": { "type": "string", "maxLength": 60 },
+        "calories": { "type": "number", "minimum": 0, "maximum": 20000 },
+        "protein": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "carbs": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "fat": { "type": "number", "minimum": 0, "maximum": 2000 },
+        "fiber": { "type": "number", "minimum": 0, "maximum": 500 },
+        "source": { "type": "string", "enum": ["database", "recipe", "gemini", "custom"] },
+        "recipeId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "ownerId", "date", "mealType", "name", "grams", "quantityLabel",
+        "calories", "protein", "carbs", "fat", "fiber", "source", "createdAt"
+      ]
+    },
+    "Recipe": {
+      "title": "Custom Recipe",
+      "description": "Saved homemade recipe with ingredient list, spice blend, cooking method, and macro totals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "cookingMethod": { "type": "string", "maxLength": 40 },
+        "spiceBlend": { "type": "string", "maxLength": 200 },
+        "servings": { "type": "number", "minimum": 1, "maximum": 50 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "ingredients": { "type": "array", "maxItems": 30 },
+        "cookingOilCalories": { "type": "number", "minimum": 0, "maximum": 5000 },
+        "cookingOilFat": { "type": "number", "minimum": 0, "maximum": 500 },
+        "totalCalories": { "type": "number", "minimum": 0, "maximum": 50000 },
+        "totalProtein": { "type": "number", "minimum": 0, "maximum": 5000 },
+        "totalCarbs": { "type": "number", "minimum": 0, "maximum": 5000 },
+        "totalFat": { "type": "number", "minimum": 0, "maximum": 5000 },
+        "totalFiber": { "type": "number", "minimum": 0, "maximum": 1000 },
+        "totalGrams": { "type": "number", "minimum": 1, "maximum": 50000 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "ownerId", "name", "cookingMethod", "spiceBlend", "servings", "notes",
+        "ingredients", "cookingOilCalories", "cookingOilFat",
+        "totalCalories", "totalProtein", "totalCarbs", "totalFat", "totalFiber",
+        "totalGrams", "createdAt", "updatedAt"
+      ]
+    },
+    "WorkoutSession": {
+      "title": "Workout Session",
+      "description": "Completed workout log with selected exercises, sets, reps, and weights in kg for progressive overload.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "split": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "number", "minimum": 1, "maximum": 600 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "exercises": { "type": "array", "maxItems": 25 },
+        "totalVolumeKg": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "ownerId", "date", "title", "split", "durationMinutes",
+        "notes", "exercises", "totalVolumeKg", "createdAt"
+      ]
+    },
+    "DailyCheckin": {
+      "title": "Daily Hydration & Weight Check-In",
+      "description": "Daily water intake and morning body weight tracking entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "waterMl": { "type": "number", "minimum": 0, "maximum": 20000 },
+        "weightKg": { "type": "number", "minimum": 25, "maximum": 300 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["ownerId", "date", "waterMl", "notes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{uid}": {
+      "schema": "UserProfile",
+      "description": "Per-user TDEE profile and daily calorie/macro targets keyed by Firebase Auth UID"
+    },
+    "/foodLogs/{logId}": {
+      "schema": "FoodLog",
+      "description": "User daily logged food entries filtered by ownerId"
+    },
+    "/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "User custom recipes with cooking method and seasoning blends filtered by ownerId"
+    },
+    "/workouts/{workoutId}": {
+      "schema": "WorkoutSession",
+      "description": "User logged workout sessions with sets, reps, and kg weights filtered by ownerId"
+    },
+    "/dailyCheckins/{checkinId}": {
+      "schema": "DailyCheckin",
+      "description": "User daily hydration and body weight check-ins filtered by ownerId"
+    }
+  }
+}
