@@ -4,6 +4,12 @@ dist/
 .env.*
 *.log
 .DS_Store
+*.apk
+android/macroforge-release.jks
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
 .android/
 .gradle/
 .gemini/

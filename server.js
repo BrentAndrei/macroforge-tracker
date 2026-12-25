@@ -8,6 +8,22 @@ const __dirname = path.dirname(__filename);
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 
+// Android Digital Asset Links for fullscreen Trusted Web Activity (APK)
+app.get('/.well-known/assetlinks.json', (_req, res) => {
+  res.json([
+    {
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: {
+        namespace: 'android_app',
+        package_name: 'com.brentandrei.macroforge',
+        sha256_cert_fingerprints: [
+          '34:38:9F:F0:FE:3E:F0:1C:08:9D:A5:EA:A1:78:6B:28:23:7E:4E:EF:F9:5E:D0:DA:24:2C:5E:D0:1C:B9:F9:12',
+        ],
+      },
+    },
+  ]);
+});
+
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
   res.json({

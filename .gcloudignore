@@ -8,6 +8,8 @@ coverage/
 *.map
 *.d.ts
 *.tsbuildinfo
+*.apk
+android/
 .android/
 .gradle/
 .gemini/
