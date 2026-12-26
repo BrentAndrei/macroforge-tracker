@@ -32,6 +32,15 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Public direct APK download endpoints
+const sendPublicApk = (_req, res) => {
+  const apkPath = path.join(__dirname, 'dist', 'downloads', 'MacroForge-v1.0.0.apk');
+  res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+  res.download(apkPath, 'MacroForge-v1.0.0.apk');
+};
+app.get('/download/MacroForge-v1.0.0.apk', sendPublicApk);
+app.get('/download/apk', sendPublicApk);
+
 // Helper to call Google Gemini API when a server or user-supplied API key is available
 async function callGeminiJson(apiKey, prompt) {
   const endpoint =

@@ -8,7 +8,9 @@ coverage/
 *.map
 *.d.ts
 *.tsbuildinfo
-*.apk
+/MacroForge-v1.0.0.apk
+/MacroForge-v1.0.0.apk.idsig
+releases/
 android/
 .android/
 .gradle/
